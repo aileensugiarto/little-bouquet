@@ -2,7 +2,7 @@
 // Flower images. hx/hy = center of the flower head in the image (px), hd = head diameter (px).
 // To add a flower: save a cut-out image in /images, then add an entry here.
 const D = {
-  wrap: 'images/wrap.png',   // the kraft paper cone
+  wrap: '/images/wrap.png',   // the kraft paper cone
   wrapSize: [523, 612],      // width and height of wrap.png in px
   wrapBox: [71, 48, 460, 572],// where the paper is inside the picture: left, top, right, bottom (px). Everything outside is just empty space.
   flowers: [
