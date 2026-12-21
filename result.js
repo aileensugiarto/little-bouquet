@@ -187,7 +187,7 @@ if (shareButton) {
 
             const shareData = {
                 title: 'Little Bouquet 🌷',
-                text: 'Hi, I made this bouquet for you! 💐\nView your bouquet here ⬇️',
+                text: 'Hi, I made this bouquet for you! 💐\nView your bouquet here ⬇️\n',
                 url: link
             };
 
