@@ -14,7 +14,7 @@ const D = {
         "hx": 140.0,
         "hy": 87.0,
         "hd": 200,
-        "src": "images/rose.png",
+        "src": "/images/rose.png",
         "thumb": "images/square-rose.png"
     },
     {
@@ -25,7 +25,7 @@ const D = {
         "hx": 100.3,
         "hy": 90.8,
         "hd": 200,
-        "src": "images/daisy.png",
+        "src": "/images/daisy.png",
         "thumb": "images/square-daisy.png"
     },
     {
@@ -36,7 +36,7 @@ const D = {
         "hx": 80.0,
         "hy": 102.5,
         "hd": 200,
-        "src": "images/sunflower.png",
+        "src": "/images/sunflower.png",
         "thumb": "images/square-sunflower.png"
     },
     {
@@ -47,7 +47,7 @@ const D = {
         "hx": 100.0,
         "hy": 102.5,
         "hd": 200,
-        "src": "images/delphinium.png",
+        "src": "/images/delphinium.png",
         "thumb": "images/square-delphinium.png"
     },
     {
@@ -58,7 +58,7 @@ const D = {
         "hx": 100.0,
         "hy": 102.5,
         "hd": 200,
-        "src": "images/antirrhinum.png",
+        "src": "/images/antirrhinum.png",
         "thumb": "images/square-antirrhinum.png"
     },
     {
@@ -69,7 +69,7 @@ const D = {
         "hx": 80.0,
         "hy": 102.5,
         "hd": 200,
-        "src": "images/cymbidium.png",
+        "src": "/images/cymbidium.png",
         "thumb": "images/square-cymbidium.png"
     }
 ]
