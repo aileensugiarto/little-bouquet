@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/bouquet/:id",
+      "source": "/bouquet/:id([0-9a-fA-F-]+)",
       "destination": "/result.html"
     }
   ]
