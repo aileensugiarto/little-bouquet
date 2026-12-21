@@ -1,0 +1,489 @@
+:root {
+    --bg: #E3EADB;
+    --ink: #2B3A2E;
+    --soft: #5d6e5f;
+    --rose: #B0304A;
+    --paper: #FFFCF8;
+    --blush: #F4D9DC;
+    --line: #c4d0bb;
+    --panel: #F2F5EE;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #1D2820;
+        --ink: #EEF2E8;
+        --soft: #a5b5a6;
+        --line: #364639;
+        --panel: #26332a;
+        --blush: #3a2a2e
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #1D2820;
+    --ink: #EEF2E8;
+    --soft: #a5b5a6;
+    --line: #364639;
+    --panel: #26332a;
+    --blush: #3a2a2e
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Young Serif', Georgia, serif;
+    min-height: 100vh
+}
+
+h1 {
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    line-height: 1.05;
+    margin: 0 0 .4rem
+}
+
+p.sub {
+    margin: 0 0 1.4rem;
+    color: var(--soft);
+    font-family: system-ui, sans-serif;
+    font-size: 1rem
+}
+
+.wrap {
+    max-width: 1020px
+}
+
+.stage {
+    background: var(--blush);
+    border-radius: 28px;
+    padding: 18px;
+    display: grid;
+    place-items: center
+}
+
+.bq {
+    margin-bottom: 8%;
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 480/560
+}
+
+.bq .fl {
+    position: absolute;
+    transition: left .6s cubic-bezier(.3, 1.3, .5, 1), top .6s cubic-bezier(.3, 1.3, .5, 1), width .6s, transform .6s cubic-bezier(.3, 1.3, .5, 1)
+}
+
+.bq .fl img {
+    display: block;
+    width: 100%;
+    animation: pop .55s cubic-bezier(.2, 1.5, .4, 1) both;
+    transform-origin: var(--o)
+}
+
+.bq.static .fl,
+.bq.static .fl img {
+    transition: none;
+    animation: none
+}
+
+.bq .fl.out img {
+    animation: none;
+    opacity: 0;
+    transform: scale(.3);
+    transition: .3s
+}
+
+.empty {
+    position: absolute;
+    top: 14%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--soft);
+    transition: opacity .3s
+}
+
+.opt {
+    background: var(--panel);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 8px 6px 10px;
+    text-align: center
+}
+
+.opt .add {
+    all: unset;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    border-radius: 12px
+}
+
+.opt .add:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--rose);
+    outline-offset: 2px
+}
+
+.opt img {
+    width: 72px;
+    height: 72px;
+    display: block;
+    margin: 0 auto 2px;
+    transition: transform .2s
+}
+
+.opt .add:active img {
+    transform: scale(.88)
+}
+
+.opt b {
+    font-weight: 400;
+    display: block;
+    margin-bottom: 6px
+}
+
+.cnt {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-family: system-ui, sans-serif
+}
+
+.cnt button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: #2B3A2E;
+    font-size: 1.1rem;
+    cursor: pointer
+}
+
+.cnt span {
+    min-width: 1.4ch;
+    font-weight: 600
+}
+
+.hint {
+    font-family: system-ui, sans-serif;
+    font-size: .85rem;
+    color: var(--soft);
+    margin: 0 0 26px
+}
+
+h2 {
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin: 0 0 12px
+}
+
+.cardform {
+    background: var(--paper);
+    color: #2B3A2E;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 14px 30px rgba(40, 50, 40, .16);
+    display: grid;
+    gap: 12px
+}
+
+.cardform label {
+    font-family: system-ui, sans-serif;
+    font-size: .85rem;
+    color: #6b6f66;
+    display: grid;
+    gap: 4px
+}
+
+.cardform input,
+.cardform textarea {
+    font: inherit;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #2B3A2E;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px dotted #d9b9bd;
+    padding: 2px 0;
+    resize: none;
+    width: 100%
+}
+
+.cardform textarea {
+    min-height: 150px;
+    background-image: repeating-linear-gradient(transparent 0 30px, #ead6d8 30px 31px);
+    line-height: 31px;
+    border: 0
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.2);
+        opacity: 0
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+@keyframes open {
+    from {
+        transform: perspective(900px) rotateX(-12deg) translateY(30px);
+        opacity: 0
+    }
+
+    to {
+        transform: none;
+        opacity: 1
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+/* Bootstrap overrides */
+@media(min-width:992px) {
+    .stagebox {
+        position: sticky;
+        top: 20px
+    }
+}
+
+.opt {
+    height: 100%
+}
+
+.cardform .form-control {
+    border-radius: 0;
+    box-shadow: none
+}
+
+.go {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--rose);
+    --bs-btn-border-color: var(--rose);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #962640;
+    --bs-btn-hover-border-color: #962640;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--rose);
+    --bs-btn-disabled-border-color: var(--rose);
+    font-size: 1.2rem;
+    padding: 14px
+}
+
+.actions .btn {
+    --bs-btn-color: var(--ink);
+    --bs-btn-border-color: var(--ink);
+    --bs-btn-hover-color: var(--bg);
+    --bs-btn-hover-bg: var(--ink);
+    --bs-btn-hover-border-color: var(--ink);
+    --bs-btn-active-color: var(--bg);
+    --bs-btn-active-bg: var(--ink)
+}
+
+/* Simple final card: white page, thin black border, typewriter font */
+body.result-page {
+    background: #fff;
+    color: #111
+}
+
+.result .hi {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    margin: 10px 0 0
+}
+
+.result .bq {
+    max-width: 360px;
+    margin: 0 auto 24px
+}
+
+.letter {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+    max-width: 420px;
+    margin: 6px auto 28px;
+    padding: 24px 22px;
+    text-align: left;
+    line-height: 1.5;
+    animation: fade .8s both
+}
+
+.letter .to {
+    margin-bottom: 12px
+}
+
+.letter .msg {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 22px
+}
+
+.letter .from {
+    text-align: right;
+    white-space: pre-line
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+body.result-page .actions .btn {
+    --bs-btn-color: #111;
+    --bs-btn-border-color: #111;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #111;
+    --bs-btn-hover-border-color: #111;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #111;
+    font-family: 'Courier Prime', monospace
+}
+
+/* Same look for the card form */
+.cardform {
+    border: 1px solid #111;
+    border-radius: 0;
+    box-shadow: none;
+    font-family: 'Courier Prime', 'Courier New', monospace
+}
+
+.cardform .form-control,
+.cardform input,
+.cardform textarea {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-bottom: 1px solid #bbb;
+    background-image: none
+}
+
+.cardform textarea {
+    min-height: 140px
+}
+
+.step {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin: 0 0 6px
+}
+
+.actions .btn {
+    --bs-btn-color: var(--ink);
+    --bs-btn-border-color: var(--ink);
+    --bs-btn-hover-color: var(--bg);
+    --bs-btn-hover-bg: var(--ink);
+    --bs-btn-hover-border-color: var(--ink)
+}
+
+.actions .go {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--rose);
+    --bs-btn-border-color: var(--rose);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #962640;
+    --bs-btn-hover-border-color: #962640
+}
+
+body.result-page .actions .btn {
+    --bs-btn-color: #111;
+    --bs-btn-border-color: #111;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #111
+}
+
+
+/* Paper wrap (flowers sit inside it) */
+.bq .pb,
+.bq .pf {
+    position: absolute;
+    left: 25%;
+    bottom: -5%;
+    width: 50%;
+    pointer-events: none
+}
+
+.bq .pc {
+    position: relative;
+    width: 100%;
+    overflow: hidden
+}
+
+.bq .pc .paper {
+    position: absolute;
+    max-width: none;
+    display: block
+}
+
+.bq .pb {
+    z-index: 0;
+    filter: drop-shadow(0 10px 10px rgba(60, 30, 20, .22))
+}
+
+.bq .pf {
+    z-index: 5000;
+    filter: drop-shadow(0 -4px 6px rgba(50, 25, 10, .38))
+}
+
+.bq .pf .pc {
+    clip-path: polygon(2% 17%, 43% 19%, 52% 13.5%, 60% 12.5%, 78% 17%, 100% 20%, 100% 100%, 0 100%)
+}
+
+/* dark inside of the cone, only shown between the back edge and the front rim */
+.bq .inshadow {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(4% 15%, 16% 11.5%, 55% 4%, 98% 19%, 78% 17%, 60% 12.5%, 52% 13.5%, 43% 19%);
+    background: radial-gradient(ellipse at 50% 12%, rgba(55, 28, 10, .7), rgba(55, 28, 10, .2) 75%)
+}
+
+.bq .pb,
+.bq .pf {
+    transition: width .6s cubic-bezier(.3, 1.3, .5, 1), left .6s cubic-bezier(.3, 1.3, .5, 1)
+}
+
+.bq.static .pb,
+.bq.static .pf {
+    transition: none
+}

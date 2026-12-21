@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/bouquet/:id",
+      "destination": "/result.html"
+    }
+  ]
+}

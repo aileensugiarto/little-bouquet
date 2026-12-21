@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Bouquet</title>
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Caveat:wght@500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #F5F7F2;
+            --red: #D62839;
+            --pink: #F2559B;
+            --navy: #1D2B53;
+            --faint: #D9DCE3;
+            --soft: #5B6580;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 56px 24px 72px;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeUp .8s ease both;
+        }
+
+        .step {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin-bottom: 14px;
+        }
+
+        .intro h1 {
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
+            font-weight: 700;
+            letter-spacing: -.03em;
+            margin: 0 0 12px;
+        }
+
+        .intro p {
+            margin: 0;
+            color: var(--soft);
+        }
+
+        /* BOUQUET */
+
+        .stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            animation: bouquetReveal 1s ease .2s both;
+        }
+
+        .bq {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 480/500;
+        }
+
+        .bq .fl {
+            position: absolute;
+        }
+
+        .bq .fl img {
+            display: block;
+            width: 100%;
+            transform-origin: var(--o);
+        }
+
+        /* PAPER WRAP */
+
+        .bq .pb,
+        .bq .pf {
+            position: absolute;
+            left: 25%;
+            width: 50%;
+            pointer-events: none;
+        }
+
+        .bq .pc {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .bq .pc .paper {
+            position: absolute;
+            max-width: none;
+            display: block;
+        }
+
+        .bq .pb {
+            z-index: 0;
+            filter: drop-shadow(0 10px 10px rgba(60, 30, 20, .22));
+        }
+
+        .bq .pf {
+            z-index: 5000;
+            filter: drop-shadow(0 -4px 6px rgba(50, 25, 10, .38));
+        }
+
+        .bq .pf .pc {
+            clip-path: polygon(2% 17%, 43% 19%, 52% 13.5%,
+                    60% 12.5%, 78% 17%, 100% 20%,
+                    100% 100%, 0 100%);
+        }
+
+        .bq .inshadow {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(4% 15%, 16% 11.5%, 55% 4%,
+                    98% 19%, 78% 17%, 60% 12.5%,
+                    52% 13.5%, 43% 19%);
+            background: radial-gradient(ellipse at 50% 12%,
+                    rgba(55, 28, 10, .7),
+                    rgba(55, 28, 10, .2) 75%);
+        }
+
+        .stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            animation: bouquetReveal 1s ease .2s both;
+        }
+
+        .bouquet-circle {
+            position: absolute;
+            width: 75%;
+            aspect-ratio: 1;
+            background-color: #F5F5DC;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .stage .bq {
+            position: relative;
+            z-index: 1;
+            background: transparent;
+            border-radius: 0;
+        }
+
+        /* CARD NOTE */
+
+        .note {
+            position: relative;
+            margin: 35px auto 0;
+            max-width: 100%;
+            padding: 30px 40px 26px 68px;
+            background-color: #fff;
+            border: 1px solid var(--navy);
+            box-shadow: 8px 8px 0 #F7C9DC;
+            animation: fadeUp .8s ease .5s both;
+        }
+
+        .note::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 40px;
+            width: 1px;
+            background: #F2A9C0;
+        }
+
+        .note .tag {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin-bottom: 18px;
+        }
+
+        .note .to {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: black;
+        }
+
+        .note .to .name {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .note .msg {
+            font-size: 25px;
+            line-height: 36px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-bottom: 18px;
+            font-family: 'Caveat', cursive;
+            color: var(--navy);
+        }
+
+        .note .from {
+            font-size: 20px;
+            text-align: right;
+            white-space: pre-line;
+            color: black;
+        }
+
+        /* BUTTONS */
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 20px;
+            animation: fadeUp .8s ease .7s both;
+        }
+
+        .start-over {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--navy);
+            text-decoration: none;
+            border: 1px solid var(--navy);
+            padding: 15px 20px 14px;
+            border-radius: 0;
+        }
+
+        .start-over:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        .share {
+            padding: 15px 20px 14px;
+            border: 1px solid var(--red);
+            background: var(--red);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            border-radius: 0;
+            transition: .2s;
+        }
+
+        .share:hover {
+            background-color: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        .share i {
+            transition: .2s;
+        }
+
+        .share:hover i {
+            transform: translateX(4px);
+        }
+
+        /* SHARE PANEL */
+
+        .share-panel {
+            max-width: 450px;
+            margin: 30px auto 0;
+            padding: 25px;
+            background: white;
+            border: 1px solid var(--faint);
+            text-align: center;
+            animation: fadeUp .4s ease both;
+        }
+
+        .share-panel[hidden] {
+            display: none;
+        }
+
+        .share-panel h5 {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .share-panel p {
+            font-size: 14px;
+            color: var(--soft);
+        }
+
+        .share-link {
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .share-link input {
+            min-width: 0;
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--faint);
+            font-size: 12px;
+            background: #FAFAFA;
+            color: var(--navy);
+        }
+
+        .share-link button {
+            padding: 0 15px;
+            border: none;
+            background: var(--red);
+            color: white;
+        }
+
+        .share-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .share-options a {
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .share-options a:hover {
+            color: var(--red);
+        }
+
+        .share-options i {
+            margin-right: 5px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bouquetReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 420px) {
+            .page {
+                padding: 40px 20px 55px;
+            }
+
+            .note {
+                padding: 26px 20px 22px 52px;
+            }
+
+            .note::before {
+                left: 36px;
+            }
+
+            .note .msg {
+                font-size: 1.5rem;
+                line-height: 32px;
+            }
+
+            .actions {
+                gap: 12px;
+            }
+
+            .start-over,
+            .share {
+                padding: 13px 14px;
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .intro,
+            .stage,
+            .note,
+            .actions,
+        }
+
+        .recipient-cta {
+            text-align: center;
+            margin-top: 45px;
+            animation: fadeUp .8s ease .7s both;
+        }
+
+        .recipient-cta p {
+            color: var(--soft);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .recipient-cta a {
+            color: var(--red);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .recipient-cta a:hover {
+            text-decoration: underline;
+        }
+
+        .recipient-cta[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- INTRO -->
+        <header class="intro">
+            <span class="step">Little Bouquet</span>
+            <h1>Picked just for you</h1>
+        </header>
+
+        <!-- BOUQUET -->
+        <section class="stage">
+            <div class="bouquet-circle"></div>
+            <div class="bq static" id="bq"></div>
+        </section>
+
+        <!-- PERSONAL NOTE -->
+        <section class="note" id="card">
+
+            <span class="tag">Note</span>
+
+            <div class="to" id="oTo"></div>
+
+            <div class="msg" id="oMsg"></div>
+
+            <div class="from" id="oFrom"></div>
+
+        </section>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions" id="actions">
+
+            <a href="index.html" class="start-over btn" id="again">
+                START OVER
+            </a>
+
+            <button type="button" class="share btn" id="share">
+                SHARE <i class="fa-solid fa-share ms-1"></i>
+            </button>
+
+        </div>
+
+        <!-- Recipient call to action -->
+        <div class="recipient-cta" id="recipientCta" hidden>
+            <p>Want to make your own bouquet?</p>
+
+            <a href="index.html" id="createBouquet">
+                Create your bouquet
+                <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Supabase library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Your JavaScript files -->
+    <script src="common.js"></script>
+    <script src="supabase.js"></script>
+    <script src="result.js"></script>
+
+</body>
+
+</html>
